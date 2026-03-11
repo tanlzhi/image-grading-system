@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智批通 - AI智能作业批改平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-violet-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-violet-200">
+                        <i class="ri-quill-pen-line text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent">智批通</h1>
+                        <p class="text-xs text-slate-400 -mt-0.5">AI智能作业批改平台</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#" class="nav-link active" data-page="home"><i class="ri-home-4-line mr-1"></i>首页</a>
+                    <a href="#" class="nav-link" data-page="upload"><i class="ri-upload-cloud-line mr-1"></i>上传批改</a>
+                    <a href="#" class="nav-link" data-page="history"><i class="ri-history-line mr-1"></i>批改记录</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="md:hidden p-2 rounded-lg hover:bg-slate-100" id="mobileMenuBtn">
+                        <i class="ri-menu-line text-xl text-slate-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden border-t border-slate-100" id="mobileMenu">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#" class="mobile-nav-link active" data-page="home"><i class="ri-home-4-line mr-2"></i>首页</a>
+                <a href="#" class="mobile-nav-link" data-page="upload"><i class="ri-upload-cloud-line mr-2"></i>上传批改</a>
+                <a href="#" class="mobile-nav-link" data-page="history"><i class="ri-history-line mr-2"></i>批改记录</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="flex-1" id="mainContent">
+        <!-- 首页 -->
+        <section id="page-home" class="page-section">
+            <!-- Hero区域 -->
+            <div class="relative overflow-hidden bg-gradient-to-br from-violet-600 via-indigo-600 to-purple-700">
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute top-10 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-10 right-10 w-96 h-96 bg-pink-300 rounded-full blur-3xl"></div>
+                    <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-cyan-300 rounded-full blur-3xl"></div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
+                    <div class="text-center">
+                        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 text-sm text-white/90">
+                            <i class="ri-sparkling-2-fill text-yellow-300"></i>
+                            <span>AI驱动 · 智能批改 · 高效精准</span>
+                        </div>
+                        <h2 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                            让作业批改<br>
+                            <span class="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">更智能、更高效</span>
+                        </h2>
+                        <p class="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
+                            上传作业图片，AI大模型自动识别题目内容，智能批改并生成详细反馈报告，<br class="hidden md:block">
+                            帮助学生高效学习，助力教师减负增效
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button class="go-upload-btn bg-white text-violet-600 px-8 py-3.5 rounded-xl font-semibold text-lg shadow-xl shadow-black/20 hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2">
+                                <i class="ri-upload-cloud-line text-xl"></i>
+                                立即开始批改
+                            </button>
+                            <button class="border-2 border-white/40 text-white px-8 py-3.5 rounded-xl font-semibold text-lg hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2">
+                                <i class="ri-play-circle-line text-xl"></i>
+                                查看演示
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0">
+                    <svg viewBox="0 0 1440 60" fill="none"><path d="M0 60V30C240 0 480 0 720 30C960 60 1200 60 1440 30V60H0Z" fill="rgb(248 250 252)"/></svg>
+                </div>
+            </div>
+
+            <!-- 功能特色 -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl font-bold text-slate-800 mb-4">核心功能</h3>
+                    <p class="text-slate-500 text-lg">四大核心能力，全方位智能批改体验</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="featuresGrid">
+                    <!-- JS动态渲染 -->
+                </div>
+            </div>
+
+            <!-- 使用流程 -->
+            <div class="bg-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h3 class="text-3xl font-bold text-slate-800 mb-4">三步完成批改</h3>
+                        <p class="text-slate-500 text-lg">简单三步，即可获得专业级作业批改报告</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="stepsGrid">
+                        <!-- JS动态渲染 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 支持科目 -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl font-bold text-slate-800 mb-4">支持多种科目</h3>
+                    <p class="text-slate-500 text-lg">覆盖中小学主要学科，持续扩展中</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="subjectsGrid">
+                    <!-- JS动态渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 上传批改页面 -->
+        <section id="page-upload" class="page-section hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">上传作业</h2>
+                    <p class="text-slate-500">支持JPG、PNG、BMP格式图片，单张图片不超过10MB</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- 左侧：上传区域 -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- 上传区 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                            <div id="uploadZone" class="upload-zone border-2 border-dashed border-slate-300 rounded-xl p-10 text-center cursor-pointer hover:border-violet-400 hover:bg-violet-50/50 transition-all duration-300">
+                                <div class="flex flex-col items-center gap-4">
+                                    <div class="w-20 h-20 bg-violet-100 rounded-2xl flex items-center justify-center">
+                                        <i class="ri-image-add-line text-4xl text-violet-500"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-lg font-semibold text-slate-700">拖拽图片到此处，或点击上传</p>
+                                        <p class="text-sm text-slate-400 mt-1">支持 JPG、PNG、BMP 格式，最大 10MB</p>
+                                    </div>
+                                    <button class="bg-violet-500 text-white px-6 py-2.5 rounded-lg hover:bg-violet-600 transition-colors font-medium">
+                                        <i class="ri-upload-2-line mr-1"></i>选择图片
+                                    </button>
+                                </div>
+                                <input type="file" id="fileInput" accept="image/*" multiple class="hidden">
+                            </div>
+
+                            <!-- 预览区域 -->
+                            <div id="previewArea" class="hidden mt-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-semibold text-slate-700">已选择图片</h4>
+                                    <button id="clearAllBtn" class="text-sm text-red-500 hover:text-red-600 flex items-center gap-1">
+                                        <i class="ri-delete-bin-line"></i>清空全部
+                                    </button>
+                                </div>
+                                <div id="previewGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                    <!-- JS动态渲染 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 批改按钮 -->
+                        <button id="startCorrectBtn" class="w-full bg-gradient-to-r from-violet-500 to-indigo-600 text-white py-4 rounded-xl font-semibold text-lg shadow-lg shadow-violet-200 hover:shadow-xl hover:scale-[1.01] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100" disabled>
+                            <i class="ri-sparkling-2-fill mr-2"></i>开始智能批改
+                        </button>
+                    </div>
+
+                    <!-- 右侧：设置面板 -->
+                    <div class="space-y-6">
+                        <!-- 科目选择 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                            <h4 class="font-semibold text-slate-700 mb-4 flex items-center gap-2">
+                                <i class="ri-book-2-line text-violet-500"></i>选择科目
+                            </h4>
+                            <div class="grid grid-cols-2 gap-3" id="subjectSelect">
+                                <!-- JS动态渲染 -->
+                            </div>
+                        </div>
+
+                        <!-- 年级选择 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                            <h4 class="font-semibold text-slate-700 mb-4 flex items-center gap-2">
+                                <i class="ri-graduation-cap-line text-violet-500"></i>选择年级
+                            </h4>
+                            <select id="gradeSelect" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700 focus:ring-2 focus:ring-violet-300 focus:border-violet-400 outline-none transition-all">
+                                <option value="">请选择年级</option>
+                                <option value="小学一年级">小学一年级</option>
+                                <option value="小学二年级">小学二年级</option>
+                                <option value="小学三年级">小学三年级</option>
+                                <option value="小学四年级">小学四年级</option>
+                                <option value="小学五年级">小学五年级</option>
+                                <option value="小学六年级">小学六年级</option>
+                                <option value="初中一年级">初中一年级</option>
+                                <option value="初中二年级">初中二年级</option>
+                                <option value="初中三年级">初中三年级</option>
+                                <option value="高中一年级">高中一年级</option>
+                                <option value="高中二年级">高中二年级</option>
+                                <option value="高中三年级">高中三年级</option>
+                            </select>
+                        </div>
+
+                        <!-- 批改模式 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                            <h4 class="font-semibold text-slate-700 mb-4 flex items-center gap-2">
+                                <i class="ri-settings-3-line text-violet-500"></i>批改模式
+                            </h4>
+                            <div class="space-y-3" id="modeSelect">
+                                <!-- JS动态渲染 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 批改结果页面 -->
+        <section id="page-result" class="page-section hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-2">批改报告</h2>
+                        <p class="text-slate-500" id="resultMeta"></p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button id="backToUploadBtn" class="border border-slate-300 text-slate-600 px-4 py-2 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-1">
+                            <i class="ri-arrow-left-line"></i>返回上传
+                        </button>
+                        <button id="exportBtn" class="bg-violet-500 text-white px-4 py-2 rounded-lg hover:bg-violet-600 transition-colors flex items-center gap-1">
+                            <i class="ri-download-line"></i>导出报告
+                        </button>
+                    </div>
+                </div>
+
+                <div id="resultContent">
+                    <!-- JS动态渲染批改结果 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 批改记录页面 -->
+        <section id="page-history" class="page-section hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-2">批改记录</h2>
+                        <p class="text-slate-500">查看历史批改记录与详细报告</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <select class="border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-600 focus:ring-2 focus:ring-violet-300 focus:border-violet-400 outline-none">
+                            <option>全部科目</option>
+                            <option>数学</option>
+                            <option>语文</option>
+                            <option>英语</option>
+                            <option>物理</option>
+                            <option>化学</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="historyList">
+                    <!-- JS动态渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 加载遮罩 -->
+        <div id="loadingOverlay" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+            <div class="bg-white rounded-2xl p-8 shadow-2xl text-center max-w-sm mx-4">
+                <div class="loading-spinner mx-auto mb-6"></div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">AI正在智能批改中...</h3>
+                <p class="text-slate-500 mb-4" id="loadingStatus">正在上传图片到服务器</p>
+                <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                    <div id="loadingProgress" class="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p class="text-sm text-slate-400 mt-3" id="loadingPercent">0%</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-slate-200 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                            <i class="ri-quill-pen-line text-white"></i>
+                        </div>
+                        <span class="font-bold text-slate-800">智批通</span>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed">AI智能作业批改平台，让教育更高效，让学习更轻松。</p>
+                </div>
+                <div>
+                    <h5 class="font-semibold text-slate-700 mb-3">快速链接</h5>
+                    <div class="space-y-2">
+                        <a href="#" class="block text-sm text-slate-500 hover:text-violet-500 transition-colors">首页</a>
+                        <a href="#" class="block text-sm text-slate-500 hover:text-violet-500 transition-colors">上传批改</a>
+                        <a href="#" class="block text-sm text-slate-500 hover:text-violet-500 transition-colors">批改记录</a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-semibold text-slate-700 mb-3">支持科目</h5>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full">数学</span>
+                        <span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full">语文</span>
+                        <span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full">英语</span>
+                        <span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full">物理</span>
+                        <span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full">化学</span>
+                        <span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full">生物</span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 pt-6 text-center">
+                <p class="text-sm text-slate-400">© 2026 智批通 · AI智能作业批改平台</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+/* 导航链接样式 */
+.nav-link {
+    color: #475569;
+    transition: color 0.15s ease;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+.nav-link:hover {
+    color: #7c3aed;
+}
+.nav-link.active {
+    color: #7c3aed;
+    font-weight: 600;
+}
+.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    color: #475569;
+    transition: all 0.15s ease;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.mobile-nav-link:hover {
+    background-color: #f5f3ff;
+    color: #7c3aed;
+}
+.mobile-nav-link.active {
+    background-color: #f5f3ff;
+    color: #7c3aed;
+}
+
+/* 上传区域拖拽状态 */
+.upload-zone.drag-over {
+    border-color: #8b5cf6 !important;
+    background-color: rgba(245, 243, 255, 0.8);
+    animation: pulse-border 1s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+    0%, 100% { border-color: rgb(139 92 246); }
+    50% { border-color: rgb(167 139 250); }
+}
+
+/* 加载动画 */
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 4px solid #e2e8f0;
+    border-top-color: #8b5cf6;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 科目选择卡片 */
+.subject-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.subject-card:hover {
+    border-color: #a78bfa;
+    background-color: rgba(245, 243, 255, 0.5);
+}
+.subject-card.active {
+    border-color: #8b5cf6;
+    background-color: #f5f3ff;
+    box-shadow: 0 0 0 2px #ddd6fe;
+}
+.subject-card .subject-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+.subject-card .subject-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #334155;
+}
+
+/* 模式选择 */
+.mode-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.mode-option:hover {
+    border-color: #a78bfa;
+    background-color: rgba(245, 243, 255, 0.5);
+}
+.mode-option.active {
+    border-color: #8b5cf6;
+    background-color: #f5f3ff;
+    box-shadow: 0 0 0 2px #ddd6fe;
+}
+.mode-radio {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mode-option.active .mode-radio {
+    border-color: #8b5cf6;
+}
+.mode-option.active .mode-radio::after {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    background-color: #8b5cf6;
+    border-radius: 50%;
+    display: block;
+}
+
+/* 图片预览卡片 */
+.preview-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+}
+.preview-card img {
+    width: 100%;
+    height: 9rem;
+    object-fit: cover;
+}
+.preview-card .remove-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    background-color: #ef4444;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+.preview-card:hover .remove-btn {
+    opacity: 1;
+}
+.preview-card .file-info {
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    color: #64748b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 结果页面样式 */
+.score-ring {
+    width: 140px;
+    height: 140px;
+    position: relative;
+}
+.score-ring svg {
+    transform: rotate(-90deg);
+}
+.score-ring .score-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 题目卡片 */
+.question-card {
+    background-color: white;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    padding: 1.25rem;
+    transition: box-shadow 0.15s ease;
+}
+.question-card:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+.question-card.correct {
+    border-left: 4px solid #10b981;
+}
+.question-card.wrong {
+    border-left: 4px solid #ef4444;
+}
+.question-card.partial {
+    border-left: 4px solid #f59e0b;
+}
+
+/* 标签 */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+.tag-correct {
+    background-color: #d1fae5;
+    color: #047857;
+}
+.tag-wrong {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+.tag-partial {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+/* 历史记录卡片 */
+.history-card {
+    background-color: white;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    padding: 1.25rem;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+.history-card:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* 打字机动画 */
+.typewriter-text {
+    overflow: hidden;
+    animation: typing 2s steps(40, end);
+}
+
+@keyframes typing {
+    from { max-height: 0; }
+    to { max-height: 1000px; }
+}
+
+/* 渐入动画 */
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+    .score-ring {
+        width: 110px;
+        height: 110px;
+    }
+}
